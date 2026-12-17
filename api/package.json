@@ -1,0 +1,12 @@
+{
+  "name": "lab5-orders-api",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "tsx": "^4.19.0"
+  }
+}

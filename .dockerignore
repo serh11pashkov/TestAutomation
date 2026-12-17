@@ -1,0 +1,12 @@
+node_modules
+playwright-report
+test-results
+allure-results
+allure-report
+blob-report
+.auth
+.git
+звіт
+*.docx
+*.doc
+*.log

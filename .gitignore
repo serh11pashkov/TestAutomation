@@ -2,6 +2,8 @@ node_modules/
 test-results/
 playwright-report/
 blob-report/
+allure-results/
+allure-report/
 playwright/.cache/
 .auth/
 звіт/
@@ -10,3 +12,5 @@ playwright/.cache/
 ~$*
 coverage/
 *.log
+api/node_modules/
+.github/modernize/

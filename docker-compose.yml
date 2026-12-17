@@ -1,0 +1,27 @@
+services:
+  api:
+    build:
+      context: ./api
+    ports:
+      - '3005:3005'
+    environment:
+      - PORT=3005
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://localhost:3005/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  tests:
+    build:
+      context: .
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      - API_URL=http://api:3005
+      - CI=true
+    volumes:
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results
+    command: ['npx', 'playwright', 'test', '-c', 'playwright.api.config.ts']

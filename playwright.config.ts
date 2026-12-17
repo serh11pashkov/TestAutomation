@@ -2,8 +2,15 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
+  testIgnore: /tests\/api\//,
   fullyParallel: true,
-  reporter: [['html', { open: 'never' }], ['list']],
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  reporter: [
+    ['list'],
+    ['html', { open: 'never' }],
+    ['allure-playwright'],
+  ],
   use: {
     baseURL: 'https://www.saucedemo.com',
     trace: 'retain-on-failure',
@@ -16,7 +23,7 @@ export default defineConfig({
     },
     {
       name: 'chromium',
-      testIgnore: /variant8-glitch\.spec\.ts/,
+      testIgnore: [/variant8-glitch\.spec\.ts/, /tests\/api\//],
       use: {
         ...devices['Desktop Chrome'],
         storageState: '.auth/standard.json',

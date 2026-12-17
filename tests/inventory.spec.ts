@@ -13,12 +13,14 @@ test.describe('Каталог товарів', () => {
     expect(prices).toEqual([...prices].sort((a, b) => a - b));
   });
 
-  test('додавання товару оновлює лічильник кошика', async ({
-    inventoryPage,
-  }) => {
-    await inventoryPage.product('Sauce Labs Backpack').addToCart();
-    await expect(inventoryPage.header.cartBadge).toHaveText('1');
-  });
+  test(
+    'додавання товару оновлює лічильник кошика',
+    { tag: '@smoke' },
+    async ({ inventoryPage }) => {
+      await inventoryPage.product('Sauce Labs Backpack').addToCart();
+      await expect(inventoryPage.header.cartBadge).toHaveText('1');
+    },
+  );
 
   test('видалення товару очищає лічильник', async ({ inventoryPage }) => {
     const backpack = inventoryPage.product('Sauce Labs Backpack');
