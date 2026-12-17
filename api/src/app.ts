@@ -1,4 +1,4 @@
-﻿import express from 'express';
+import express from 'express';
 import { randomUUID } from 'node:crypto';
 
 export type Tier = 'basic' | 'silver' | 'gold';

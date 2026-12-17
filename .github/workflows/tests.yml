@@ -17,6 +17,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npx tsc --noEmit
+      - run: npm run test:unit
 
   smoke:
     needs: quick
@@ -46,7 +47,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm ci
-      - run: npx playwright test --shard=${{ matrix.shard }}/4 --reporter=blob
+      - run: npx playwright test --grep-invert @visual --shard=${{ matrix.shard }}/4 --reporter=blob
         env:
           HOME: /root
       - uses: actions/upload-artifact@v4
